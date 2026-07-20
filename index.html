@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATA — Autonomous Telemetry Audit</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="brand-eyebrow">Autonomous Telemetry Audit</div>
+      <h1>ATA</h1>
+      <p>Drivers log delivered / return-to-origin outcomes, customers can raise a concern if something looks wrong, and ATA's AI reviews the evidence before it ever reaches a human.</p>
+    </div>
+    <div class="clock"><span class="big" id="clockTime">--:--:--</span><span id="clockDate">—</span></div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="driver">Driver App</button>
+    <button class="tab-btn" data-tab="customer">Customer Portal</button>
+    <button class="tab-btn" data-tab="exec">Executive Console</button>
+  </div>
+
+  <!-- ============ DRIVER TAB ============ -->
+  <div class="view active" id="view-driver">
+    <div class="map-shell">
+      <div id="map"></div>
+      <div class="map-legend">
+        <span><i class="dot" style="background:var(--blue)"></i>Customer</span>
+        <span><i class="dot" style="background:var(--amber)"></i>Driver (idle)</span>
+        <span><i class="dot" style="background:var(--cyan)"></i>Last action: Delivered</span>
+        <span><i class="dot" style="background:var(--red)"></i>Last action: RTO</span>
+      </div>
+      <div class="map-hint">Customer pins mark the registered delivery address, not the customer's live location. Drag a driver pin before confirming to test how far off the record can be.</div>
+    </div>
+
+    <div class="panels">
+      <div class="panel customers">
+        <div class="panel-title">Customers <span class="count" id="custCount">5</span></div>
+        <div id="customerList"></div>
+      </div>
+      <div class="panel drivers">
+        <div class="panel-title">Delivery Drivers <span class="count" id="drvCount">5</span></div>
+        <div id="driverList"></div>
+      </div>
+    </div>
+
+    <div class="log-section">
+      <div class="log-header"><div class="panel-title" style="margin-bottom:0;">Delivery Activity Log</div></div>
+      <div id="eventLog"></div>
+    </div>
+  </div>
+
+  <!-- ============ CUSTOMER TAB ============ -->
+  <div class="view" id="view-customer">
+    <div class="customer-shell">
+      <div class="login-row">
+        <label>Viewing as customer:</label>
+        <select id="customerLoginSelect"></select>
+      </div>
+
+      <div class="order-status-card" id="orderStatusCard"></div>
+
+      <div class="ticket-form">
+        <h3>Raise a concern</h3>
+        <p class="help">Let us know if something's wrong with your delivery — we'll review the evidence right away.</p>
+        <div class="checkbox-row"><input type="checkbox" id="chkNotReceived"><label for="chkNotReceived">My order was not delivered</label></div>
+        <div class="checkbox-row"><input type="checkbox" id="chkNoContact"><label for="chkNoContact">No one contacted me about it</label></div>
+        <textarea id="ticketNote" placeholder="Add any extra detail (optional)…"></textarea>
+        <div style="margin-top:12px;"><button class="btn btn-red" id="submitTicketBtn">Submit concern</button></div>
+        <div class="ticket-msg" id="ticketMsg"></div>
+      </div>
+
+      <div class="my-tickets" id="myTickets"></div>
+    </div>
+  </div>
+
+  <!-- ============ EXECUTIVE TAB ============ -->
+  <div class="view" id="view-exec">
+    <div class="exec-header">
+      <div class="panel-title" style="margin-bottom:0;">Flagged for Investigation</div>
+      <div class="exec-count" id="execCount">0 open cases</div>
+    </div>
+    <div id="execList"></div>
+  </div>
+
+</div>
+
+<footer>
+  <b>Data note —</b> customer and driver records are hardcoded demo data. Delivery/RTO events and customer tickets are stored in this browser's local database (IndexedDB), so they persist on this device only. GPS signal quality is simulated. AI review runs live against Gemini when a customer submits a concern.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
